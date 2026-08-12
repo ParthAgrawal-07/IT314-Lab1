@@ -26,7 +26,9 @@ bool isValid(string s) {
         }
     }
 
-    return true;
+    // Fix: must also confirm no unmatched opening brackets remain,
+    // otherwise strings like "(((" or "(()" were wrongly reported as valid.
+    return st.empty();
 }
 
 int main() {
